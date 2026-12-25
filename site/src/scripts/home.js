@@ -367,16 +367,34 @@ import { isLive } from './live.js';
   send.addEventListener('click', sendOrder);
 
   /* ---------- Frame Board: the phone is the remote ---------- */
-  let tapped = false, busy = false;
-  $('phone').addEventListener('click', async () => {
-    if (busy) return; busy = true; tapped = !tapped;
-    $('phone-0').classList.toggle('off', tapped); $('phone-1').classList.toggle('off', !tapped);
-    $('board-say').textContent = tapped ? 'One egg logged, one chore ticked. The TV is catching up.' : 'Back to before. Hens cannot actually do this.';
-    await wait(reduce ? 0 : 1300);
-    $('board-0').classList.toggle('off', tapped); $('board-1').classList.toggle('off', !tapped);
-    if (tapped) $('board-say').textContent = 'There. Tap again to undo.';
-    busy = false;
+  // Four parts of the day. Picking one shows its board and phone; a tap on the phone changes the TV.
+  const SAY = {
+    day: ['One chore ticked. The TV is catching up.', 'There. Tap again to undo.'],
+    baby: ['One diaper logged. The TV is catching up.', 'There. The stock of diapers went down by one, too.'],
+    dinner: ['Turkey chili on Sunday. The TV is catching up.', 'There. Monday lunch is now the leftovers.'],
+    night: ['The clock is running. The TV is catching up.', 'There. Dim enough to go back to sleep. For some of us.']
+  };
+  const stages = Object.keys(SAY).map(id => ({ id, el: $('stage-' + id), run: 0 }));
+  const turn = (box, on) => { const p = box.querySelectorAll('img'); p[0].classList.toggle('off', on); p[1].classList.toggle('off', !on); };
+  stages.forEach(st => {
+    const tv = st.el.querySelector('.tv'), phone = st.el.querySelector('.phone');
+    st.reset = () => { st.run++; st.on = false; turn(tv, false); turn(phone, false); };
+    phone.addEventListener('click', async () => {
+      const mine = ++st.run; st.on = !st.on; turn(phone, st.on);
+      $('board-say').textContent = st.on ? SAY[st.id][0] : 'Back to before. In the app, a mistaken tap can be undone.';
+      await wait(reduce ? 0 : 1300);
+      if (mine !== st.run) return; // a newer tap, or another part of the day, took over
+      turn(tv, st.on); if (st.on) $('board-say').textContent = SAY[st.id][1];
+    });
   });
+  document.querySelectorAll('.scenes button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.scenes button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    stages.forEach(st => { st.reset(); st.el.hidden = st.id !== b.dataset.scene; });
+    $('board-say').textContent = 'Tap the phone.';
+  }));
+  // The other pictures load when a pointer, a finger or the keyboard reaches the picker, so a visitor who scrolls past never pays for them.
+  const loadAll = () => stages.forEach(st => st.el.querySelectorAll('img').forEach(p => { p.loading = 'eager'; }));
+  ['pointerenter', 'focusin'].forEach(e => document.querySelector('.scenes').addEventListener(e, loadAll, { once: true }));
 
   /* ---------- Blackfin: the account's one figure, read once a minute ---------- */
   // The page prints the last snapshot. When the site's live endpoint has a reading, it replaces it.

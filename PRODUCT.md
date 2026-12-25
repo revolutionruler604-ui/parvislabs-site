@@ -26,7 +26,7 @@ One founder with a day job, and a crew of AI agents that plan, build and review 
 
 ## Operating Context
 
-- Projects shown: Rich Life (a money app for couples), Blackfin (a trading bot that works alone inside limits it cannot change), Frame Board (a home and family planning system that lives on the kitchen TV, with the phone as the remote).
+- Projects shown: Rich Life (a money app for couples), Blackfin (a trading bot that works alone inside limits it cannot change), Frame Board (the family's home operating system: Egloo, the app on each phone, runs the house, and the kitchen TV shows it).
 - In the lab: Language Coach (a speaking tutor), Atlas (an analysis engine for hotel revenue management).
 - The method: a change goes from plan to build to review to fix to decision to record, each step with one owner. The record is a log of every change.
 - The Blackfin section names its real schedule in New York time: it wakes at 10:32 and 3:45 each trading day.
@@ -39,7 +39,7 @@ One founder with a day job, and a crew of AI agents that plan, build and review 
 - The chicken coop project is removed from the site (Nov 13 2026).
 - Rich Life: only the invented showcase household may appear. Never real household figures.
 - Blackfin: the method and the idea behind it, plus counts of stocks read, orders refused and trades made, and one results figure: the account's percent change since it went live, shown live on the home page. Never a dollar amount, the account's value, the starting amount, tickers, share counts or account details.
-- Frame Board: a real board rendered from randomized, invented household data. No mention of the home network, doorbell or camera, and no account details. Nothing about the real child: no name, age, birth date, photos, schedule times or health details.
+- Frame Board: the real board and the real phone app, rendered from an invented household. No mention of the home network, doorbell or camera, and no account details. Nothing about the real child: no name, age, birth date, photos, schedule times or health details.
 - Atlas: a short description, plus one small demo on an invented hotel, captioned as made up. No employer name, data, property names, rates or any money figure, or internal terms.
 - No named competitor on the page. Say what most money apps do and show what Rich Life does instead.
 - Light and dark, phone first.
@@ -57,7 +57,7 @@ One founder with a day job, and a crew of AI agents that plan, build and review 
 
 - Rich Life: the running app on its invented showcase household, including the money-flow chart, the three views of one household, and the shared plan.
 - Blackfin: its written proposal, the guard that checks every order, its journal design and its schedule. Its thesis is small-company drift after earnings, long only.
-- Frame Board: the real board renderer, run on invented data.
+- Frame Board: the real board renderer and the real phone app, run on invented data.
 - The method: a log of changes with builder, reviewer, fix rounds, serious findings and founder minutes. Figures on the site are computed from the rows and carry their date.
 - Absent, and not to be invented: customers, testimonials, press, any trading result beyond the trade counts and the single percent-change figure, revenue, user counts.
 
@@ -72,6 +72,6 @@ One founder with a day job, and a crew of AI agents that plan, build and review 
 ## What comes next (may be shown as planned, never as done)
 
 - Rich Life for everyone, beyond the beta households.
-- Frame Board as a home and family planning system other households could run.
+- Frame Board as a home operating system other households could run.
 - Language Coach and Atlas, as the next two out of the lab.
 - Blackfin's next strategies, tested on the same engine.

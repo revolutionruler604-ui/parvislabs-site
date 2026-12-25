@@ -75,6 +75,7 @@ const NOT_WORDS = new Set([
   'America/New_York',
   '0 0 ',
   '#page .knot',
+  '.scenes button',
   'canvas.globe',
   'viewBox',
   'Sphere',
@@ -88,7 +89,7 @@ const NOT_WORDS = new Set([
   'px "Zen Kaku Gothic New",sans-serif',
 ]);
 
-const MESSAGE_CONTEXT = /\.textContent\s*=|\btell\(|\bconst BACK\s*=|\bconst yes\s*=|\b(?:name|place):\s*$/;
+const MESSAGE_CONTEXT = /\.textContent\s*=|\btell\(|\bconst BACK\s*=|\bconst yes\s*=|\b(?:day|baby|dinner|night):\s*\[|\b(?:name|place):\s*$/;
 
 export function scriptLiterals(source) {
   const found = [];

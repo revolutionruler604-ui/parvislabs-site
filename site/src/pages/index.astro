@@ -5,11 +5,35 @@ import blackfin from '../data/blackfin.json';
 import record from '../data/record.json';
 import flowImg from '../assets/img/flow.jpg';
 import drillImg from '../assets/img/drill.jpg';
-import boardImg from '../assets/img/board.jpg';
-import boardAfterImg from '../assets/img/board-after.jpg';
-import phoneImg from '../assets/img/phone.jpg';
-import phoneAfterImg from '../assets/img/phone-after.jpg';
+import dayTv0 from '../assets/img/fb-day-tv-0.webp';
+import dayPhone0 from '../assets/img/fb-day-phone-0.webp';
+import dayTv1 from '../assets/img/fb-day-tv-1.webp';
+import dayPhone1 from '../assets/img/fb-day-phone-1.webp';
+import babyTv0 from '../assets/img/fb-baby-tv-0.webp';
+import babyPhone0 from '../assets/img/fb-baby-phone-0.webp';
+import babyTv1 from '../assets/img/fb-baby-tv-1.webp';
+import babyPhone1 from '../assets/img/fb-baby-phone-1.webp';
+import dinnerTv0 from '../assets/img/fb-dinner-tv-0.webp';
+import dinnerPhone0 from '../assets/img/fb-dinner-phone-0.webp';
+import dinnerTv1 from '../assets/img/fb-dinner-tv-1.webp';
+import dinnerPhone1 from '../assets/img/fb-dinner-phone-1.webp';
+import nightTv0 from '../assets/img/fb-night-tv-0.webp';
+import nightPhone0 from '../assets/img/fb-night-phone-0.webp';
+import nightTv1 from '../assets/img/fb-night-tv-1.webp';
+import nightPhone1 from '../assets/img/fb-night-phone-1.webp';
 import '../styles/home.css';
+
+// Frame Board: four parts of one invented family's day. Each has the board and the phone, before and after one tap.
+const scenes = [
+  { id: 'day', name: 'Day', tap: 'Tap the phone to tick a chore. Tap again to undo.', tv: [dayTv0, dayTv1], phone: [dayPhone0, dayPhone1],
+    alt: ["The board on a kitchen TV: the weather, the baby's last feed, stored milk and diapers, tonight's dinner and what to defrost, the calendar, to-dos, a note about a hen, the egg count and the chores.", 'The same board a minute later, with one more chore ticked.'] },
+  { id: 'baby', name: 'Baby', tap: 'Tap the phone to log a diaper. Tap again to undo.', tv: [babyTv0, babyTv1], phone: [babyPhone0, babyPhone1],
+    alt: ["The baby's day on the TV: feeds, diapers and sleep across the last 24 hours, and bars for the last seven days.", 'The same view a minute later, with one more diaper counted.'] },
+  { id: 'dinner', name: 'Dinner', tap: 'Tap the phone to plan a dinner. Tap again to undo.', tv: [dinnerTv0, dinnerTv1], phone: [dinnerPhone0, dinnerPhone1],
+    alt: ['The week of meals on the TV, planned from the food in the fridge and freezer, with tonight\'s defrost at the top.', 'The same week with turkey chili on Sunday and its leftovers at lunch on Monday.'] },
+  { id: 'night', name: 'Night', tap: 'Tap the phone to start a feed. Tap again to undo.', tv: [nightTv0, nightTv1], phone: [nightPhone0, nightPhone1],
+    alt: ['The TV at night, nearly black, with the last feed in large dim amber type.', 'The same screen a minute into a feed, counting the minutes.'] },
+];
 
 // The Blackfin sentence comes from the data file, so it cannot drift from it.
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -250,29 +274,34 @@ const dotsNote = found === 0 ? 'Each dot is a change.' : found === 1 ? 'Each dot
     <div class="sea">
       <div class="arrive">
         <h2>Frame Board</h2>
-        <p class="lede">The family's home operating system. The phone runs the house, and the kitchen TV shows it.</p>
+        <p class="lede">The family's home operating system. Egloo, the app on each phone, runs the house. The kitchen TV shows it.</p>
       </div>
       <canvas class="globe" data-kind="sail" data-from="2" data-to="3" data-labels="2,3" role="img" aria-label="The globe. The ship sails down the coast of Patagonia to Puerto San Julián, the third port: Frame Board."></canvas>
     </div>
   </div>
   <div class="wrap">
     <div>
-      <p>One phone app logs the baby's feeds, diapers and sleeps, counts the hens' eggs, keeps the chores and groceries, and sets the thermostat and the sprinklers. The kitchen TV shows the day as a paper board, and the rest of the time it shows art.</p>
+      <p>It keeps one record of the house: the chores, the meals, the food in the freezer, the baby's day, the milk, the diapers and the hens' eggs. Either parent changes it from a phone, and the TV follows. The same app sets the thermostat, runs the sprinklers, and finds an open time for a task, for one parent or both.</p>
       <p><a class="go" href="/work/frame-board/">More about Frame Board</a></p>
-    </div>
-    <div class="stage">
-      <div class="tv swap">
-        <Image quality={90} id="board-0" src={boardImg} width={1920} height={1080} alt="The Frame Board on a kitchen TV: Friday's schedule, the weekend, a to-do list, this week's dinners, a note about a dog and a sock, the egg count and the chores." loading="lazy" />
-        <Image quality={90} class="off" id="board-1" src={boardAfterImg} width={1920} height={1080} alt="The same board a minute later, with one more egg counted and one more chore ticked." loading="lazy" />
+      <div class="seg scenes" role="group" aria-label="Part of the day">
+        {scenes.map((s, i) => <button type="button" data-scene={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button>)}
       </div>
-      <button class="phone swap" id="phone" type="button" aria-label="Tap the phone to log an egg and tick a chore. Tap again to undo.">
-        <Image id="phone-0" src={phoneImg} width={508} height={1100} alt="" loading="lazy" />
-        <Image class="off" id="phone-1" src={phoneAfterImg} width={508} height={1100} alt="" loading="lazy" />
-      </button>
     </div>
+    {scenes.map((s, i) => (
+      <div class="stage" id={`stage-${s.id}`} hidden={i > 0}>
+        <div class="tv swap">
+          <Image quality={86} src={s.tv[0]} width={1920} height={1080} alt={s.alt[0]} loading="lazy" />
+          <Image quality={86} class="off" src={s.tv[1]} width={1920} height={1080} alt={s.alt[1]} loading="lazy" />
+        </div>
+        <button class="phone swap" type="button" aria-label={s.tap}>
+          <Image src={s.phone[0]} width={780} height={1688} alt="" loading="lazy" />
+          <Image class="off" src={s.phone[1]} width={780} height={1688} alt="" loading="lazy" />
+        </button>
+      </div>
+    ))}
     <div class="stage-say">
       <p class="verdict" id="board-say" aria-live="polite">Tap the phone.</p>
-      <p class="note">A made-up family on the real board. Biscuit the dog is also made up, which is a shame.</p>
+      <p class="note">A made-up family on the real board and the real app. Waffles the hen is also made up, which is a shame.</p>
     </div>
   </div>
 </section>

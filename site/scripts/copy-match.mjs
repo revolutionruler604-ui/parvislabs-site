@@ -623,7 +623,7 @@ function runSelftest() {
     {
       name: 'changed alt text on the home page',
       apply(root) {
-        edit(root, 'index.html', 'with one more egg counted', 'with two more eggs counted');
+        edit(root, 'index.html', 'with one more diaper counted', 'with two more diapers counted');
       },
     },
     {
