@@ -14,6 +14,11 @@ import rlHome390 from '../../assets/img/rl-home-390.webp';
 import rlCard1440 from '../../assets/img/rl-card-1440.webp';
 import rlCard390 from '../../assets/img/rl-card-390.webp';
 import rlGoal390 from '../../assets/img/rl-goal-390.webp';
+import fbBoard from '../../assets/img/fb-day-tv-0.webp';
+import fbToday from '../../assets/img/fb-app-today.webp';
+import fbLists from '../../assets/img/fb-app-lists.webp';
+import fbSupplies from '../../assets/img/fb-app-supplies.webp';
+import fbHome from '../../assets/img/fb-app-home.webp';
 import '../../styles/figures.css';
 import '../../styles/inner.css';
 
@@ -35,6 +40,13 @@ const { intro, sections } = sectionsFromBody(project.body ?? '');
 const slug = project.id;
 const head = slug === 'blackfin' ? 'h-solo' : 'h-fig';
 const labKind = slug === 'atlas' ? 'bars' : 'wave';
+
+const egloo = [
+  { src: fbToday, alt: "Egloo, the Today screen: time since the last feed, the day's counts, and large buttons to log the next one.", cap: "Today: the baby's log, one tap each." },
+  { src: fbLists, alt: 'Egloo, the To do screen: five chores with one done, and two notes.', cap: 'To do: chores and notes.' },
+  { src: fbSupplies, alt: 'Egloo, the Stock screen: milk in the fridge and freezer, and days of diapers left.', cap: 'Stock: milk and diapers.' },
+  { src: fbHome, alt: 'Egloo, the Home screen: the thermostat downstairs and upstairs, and the sprinklers.', cap: 'Home: the thermostat and the sprinklers.' },
+];
 
 const labelOf = (heading: string) => heading.toLowerCase().replaceAll(' ', '-');
 const sectionClass: Record<string, string> = {
@@ -119,6 +131,21 @@ const sectionClass: Record<string, string> = {
                   <figure class="r1"><div class="plate mat"><div class="ph"><Image src={rlHome390} width={780} height={1688} widths={[390, 780]} sizes="(max-width: 640px) 0px, (max-width: 1000px) 30vw, 23vw" format="webp" alt="Rich Life, the Home screen on a phone, for an invented couple." loading="lazy" /></div></div><figcaption class="small cap">Home on a phone: guilt-free money left this month, $936, for an invented couple.</figcaption></figure>
                   <figure class="r2"><div class="plate mat"><div class="ph"><Image src={rlCard390} width={780} height={1688} widths={[390, 780]} sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 1000px) 30vw, 23vw" format="webp" alt="Rich Life, the plan screen on a phone, for an invented couple." loading="lazy" /></div></div><figcaption class="small cap">The plan against what actually happened, for an invented couple.</figcaption></figure>
                   <figure class="r3"><div class="plate mat"><div class="ph"><Image src={rlGoal390} width={780} height={1688} widths={[390, 780]} sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 1000px) 30vw, 23vw" format="webp" alt="Rich Life, the goal screen on a phone, for an invented couple." loading="lazy" /></div></div><figcaption class="small cap">Goals and what each needs a month, for an invented couple.</figcaption></figure>
+                </div>
+              </div>
+            )
+          }
+          {
+            slug === 'frame-board' && section.heading === 'What it does' && (
+              <div class="sec-figs wide">
+                <figure>
+                  <div class="plate"><Image class="fb-board" src={fbBoard} width={1920} height={1080} widths={[640, 960, 1440, 1920]} sizes="(max-width: 1312px) 92vw, 1312px" format="webp" alt="The board on the kitchen TV, for an invented family: the weather, the baby's last feed, stored milk and diapers, tonight's dinner, the calendar, to-dos, a note about a hen, the egg count and the chores." loading="lazy" /></div>
+                  <figcaption class="small cap">The kitchen TV on a Thursday evening, for an invented family.</figcaption>
+                </figure>
+                <div class="fb-phones">
+                  {egloo.map((shot) => (
+                    <figure><div class="plate"><div class="ph"><Image src={shot.src} width={780} height={1688} widths={[390, 780]} sizes="(max-width: 640px) 46vw, 23vw" format="webp" alt={shot.alt} loading="lazy" /></div></div><figcaption class="small cap">{shot.cap}</figcaption></figure>
+                  ))}
                 </div>
               </div>
             )

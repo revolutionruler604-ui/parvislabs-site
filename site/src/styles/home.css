@@ -155,6 +155,8 @@ h3{font-family:var(--text);font-size:1.02rem;font-weight:700;margin:2.1em 0 .35e
 .phone{appearance:none;border:0;padding:0;cursor:pointer;position:absolute;right:0;bottom:0;width:19%;border-radius:11% / 5.2%;overflow:hidden;background:var(--device);
   box-shadow:0 0 0 7px var(--device),0 30px 40px -22px var(--shade);transition:transform 160ms var(--ease-out)}
 .phone:active{transform:scale(.97)}
+.stage[hidden]{display:none}
+.scenes{margin-top:1.2rem}
 .stage-say{margin-top:1.6rem;display:flex;gap:1rem 2rem;flex-wrap:wrap;align-items:baseline}
 .stage-say .verdict{min-height:0;margin:0}
 
@@ -229,7 +231,11 @@ footer nav{display:flex;gap:1.6rem}
   .rows li{grid-template-columns:3.4rem 1fr auto;gap:.6rem}
   /* On a phone the board is too small to read whole, so it shows the column the phone changes: eggs and chores. */
   .tv{width:100%;aspect-ratio:4/5}
-  .tv img{width:380%;max-width:none;height:auto;margin:-46% 0 0 -280%}
+  .tv img{width:410%;max-width:none;height:auto;margin:-105.5% 0 0 -303%}
+  #stage-baby .tv img{width:240%;margin:-6% 0 0 -58%}
+  #stage-dinner .tv img{width:240%;margin:-10% 0 0 -134%}
+  #stage-night .tv{background:#0a0704}
+  #stage-night .tv img{width:138%;margin:18% 0 0 -3%}
   .phone{width:46%}
   .flow img{min-width:1100px}
 }

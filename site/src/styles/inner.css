@@ -164,6 +164,19 @@
 }
 
 /* Rich Life pictures */
+.fb-phones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px var(--gap);
+  margin-top: 40px;
+}
+.fb-phones .ph {
+  aspect-ratio: 390/844;
+}
+.fb-board {
+  display: block;
+  border-radius: 12px;
+}
 .rl-phones {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -570,6 +583,10 @@
 
 /* Phone */
 @media (max-width: 640px) {
+  .fb-phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
   .rl-phones {
     grid-template-columns: 1fr;
   }

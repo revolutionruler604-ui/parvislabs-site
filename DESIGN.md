@@ -197,7 +197,7 @@ Each port is a pair (words and thing) on the thread, with a knot on the line tha
 
 ### Plates and device frames
 - **Plate:** a real screenshot, width 100%, 12px corner on crops, nothing else. Crops use variables for aspect ratio, width, left and top, so one image serves several framings.
-- **Frame Board stage:** the TV is 80% wide with a 10px device-black bezel and a soft shadow. The phone is 19% wide, overlaps the TV's lower right, and is a button. Tapping the phone swaps the board between "before" and "after" images, using a 260ms fade with a 3px blur. On phones the stage is a 4/5 crop of the TV and the phone sits below at 46%.
+- **Frame Board stage:** the TV is 80% wide with a 10px device-black bezel and a soft shadow. The phone is 19% wide, overlaps the TV's lower right, and is a button. A picker above it chooses the part of the day (Day, Baby, Dinner, Night), and each part has its own TV and phone. Tapping the phone swaps both between "before" and "after" images, using a 260ms fade with a 3px blur. On phones the stage is a 4/5 crop of the TV, set for each part so the change stays in view, and the phone sits below at 46%.
 
 ### The drop-a-change rig
 The hero button is an 84px dark disc with a blue inner dot (72px on phones, 60px for the small send button). Pressing it drops a change onto the drawn thread. The change travels through the agent stops, and a running tally says how many changes went through and how many took the founder's time. A status line under the button names who touches it. With reduced motion the result appears at once.
